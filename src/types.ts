@@ -94,7 +94,8 @@ export type Project = {
 	isFeatured?: boolean;
 	isDisabled?: boolean;
 	technologies: string[];
-	thumbnail?: string;
+	/** Served from the site itself (public/thumbnails), never hotlinked. */
+	thumbnail: string;
 	links: {
 		github?: string;
 		demo?: string;
@@ -103,7 +104,6 @@ export type Project = {
 	metrics?: {
 		users?: number;
 	};
-	ogImageLink?: string;
 };
 
 export type Experience = {

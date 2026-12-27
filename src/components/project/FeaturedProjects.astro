@@ -21,7 +21,7 @@ const { projects: featuredProjects } = Astro.props;
 				>
 					<img
 						class="h-auto w-full rounded-[0.3rem] border border-thumbnailBorderColor transition-all sm:brightness-90 sm:group-hover:border-thumbnailBorderColor sm:group-hover:brightness-100"
-						src={project.thumbnail || project.ogImageLink}
+						src={project.thumbnail}
 						alt={project.title}
 					/>
 				</a>
