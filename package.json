@@ -9,6 +9,7 @@
 		"postbuild": "pagefind --site dist",
 		"preview": "astro preview",
 		"test:responsive": "playwright test tests/responsive.spec.ts",
+		"test:unit": "node --test scripts/chrome-web-store.test.mjs",
 		"format": "prettier -w --cache . && prettier -w --cache **/*.astro",
 		"check": "astro check"
 	},

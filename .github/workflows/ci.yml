@@ -45,6 +45,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+        # parser tests for the scheduled Chrome Web Store scrape
+      - name: Run unit tests
+        run: pnpm test:unit
+
         # use astro check for issues
       - name: Run check
         run: pnpm astro check

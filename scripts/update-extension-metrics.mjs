@@ -8,15 +8,11 @@
 // Actions instead of quietly leaving a stale number in place.
 
 import { readFile, writeFile } from "node:fs/promises";
+import { readUserCount } from "./chrome-web-store.mjs";
 
 const METRICS_PATH = new URL("../src/data/extension-metrics.json", import.meta.url);
 const STORE_URL = "https://chromewebstore.google.com/detail";
 const REQUEST_TIMEOUT_MS = 20_000;
-
-// The listing renders the count as plain text, e.g. "4,000 users". Class names on
-// the surrounding elements are build-generated and rotate between Google deploys,
-// so match the text rather than the markup. Larger listings render "10,000+ users".
-const USER_COUNT_PATTERN = /([\d,]+)\+?\s*users/i;
 
 async function fetchUserCount(extensionId) {
 	const res = await fetch(`${STORE_URL}/${extensionId}`, {
@@ -28,13 +24,11 @@ async function fetchUserCount(extensionId) {
 		throw new Error(`${extensionId}: store returned ${res.status}`);
 	}
 
-	const match = USER_COUNT_PATTERN.exec(await res.text());
-
-	if (!match) {
-		throw new Error(`${extensionId}: no user count found — the listing markup may have changed`);
+	try {
+		return readUserCount(await res.text());
+	} catch (error) {
+		throw new Error(`${extensionId}: ${error.message}`);
 	}
-
-	return Number(match[1].replaceAll(",", ""));
 }
 
 const metrics = JSON.parse(await readFile(METRICS_PATH, "utf-8"));
