@@ -21,10 +21,12 @@ const articleDate = updatedDate?.toISOString() ?? publishDate.toISOString();
 const { headings } = await post.render();
 ---
 
-<BaseLayout meta={{ title, description, articleDate, ogImage: socialImage }}>
-	<div class="font-customBlogText lg:flex lg:items-start lg:gap-x-10">
+<BaseLayout meta={{ title, description, articleDate, ogImage: socialImage }} contentWidth="wide">
+	<!-- The article keeps the reading column on the left; from lg up the table of contents sits at
+	     the frame's right edge, so the page is balanced under the wide header. -->
+	<div class="font-customBlogText lg:flex lg:items-start lg:justify-between lg:gap-x-16">
 		{!!headings.length && <TOC headings={headings} />}
-		<article class="flex-grow break-words" data-pagefind-body>
+		<article class="w-full min-w-0 max-w-[45.5rem] break-words" data-pagefind-body>
 			<div id="blog-hero"><BlogHero content={post} /></div>
 			<div
 				class="prose prose-sm prose-cactus mt-10 prose-headings:ms-5 prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-5 prose-headings:before:text-accent prose-headings:before:content-['#'] prose-th:before:content-none"

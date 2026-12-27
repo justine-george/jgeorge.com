@@ -67,6 +67,22 @@ for (const path of ["/experience/", "/posts/", "/about/"] as const) {
 	});
 }
 
+// A blog post balances the wide frame: the article keeps the reading column on the left and the
+// table of contents fills the right side, ending where the header ends.
+test("blog post spans the frame: article on the left, contents on the right", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/posts/how-anonymous-login-works-on-tabkeeper/");
+
+	const layout = await page.evaluate(() => ({
+		headerRight: Math.round(document.querySelector("#main-header")!.getBoundingClientRect().right),
+		articleWidth: document.querySelector("main article")!.getBoundingClientRect().width,
+		contentsRight: Math.round(document.querySelector("main aside")!.getBoundingClientRect().right),
+	}));
+
+	expect(layout.articleWidth).toBeLessThanOrEqual(READING_COLUMN_PX);
+	expect(Math.abs(layout.contentsRight - layout.headerRight), "contents end at the frame's right edge").toBeLessThanOrEqual(1);
+});
+
 // The wide homepage puts the proof of work beside the introduction: on a laptop screen the
 // first featured project is visible without scrolling.
 test("homepage shows the first featured project above the fold on a laptop", async ({ page }) => {
