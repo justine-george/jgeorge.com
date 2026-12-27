@@ -14,6 +14,15 @@ import cat9 from "./assets/cat_not_working_9.jpeg";
 import ragMdChatThumbnail from "/thumbnails/rag-md-chat-thumbnail.png?url";
 import bookfellowThumbnail from "/thumbnails/bookfellow-thumbnail.png?url";
 import tabkeeperThumbnail from "/thumbnails/tab-keeper-thumbnail.png?url";
+import nexusThumbnail from "/thumbnails/nexus-thumbnail.png?url";
+import planetThumbnail from "/thumbnails/planet-thumbnail.png?url";
+import seekingTutorThumbnail from "/thumbnails/seeking-tutor-thumbnail.png?url";
+import lotterySchedulerThumbnail from "/thumbnails/lottery-scheduler-thumbnail.png?url";
+import morrisGameThumbnail from "/thumbnails/morris-game-thumbnail.png?url";
+import churnPredictionThumbnail from "/thumbnails/churn-prediction-thumbnail.png?url";
+import judiciaryNlpThumbnail from "/thumbnails/judiciary-nlp-thumbnail.png?url";
+import ezcartThumbnail from "/thumbnails/ezcart-thumbnail.png?url";
+import vegetableCatalogThumbnail from "/thumbnails/vegetable-catalog-thumbnail.png?url";
 
 export const siteConfig: SiteConfig = {
 	// Used as both a meta property (src/components/BaseHead.astro L:31 + L:49) & the generated satori png (src/pages/og-image/[slug].png.ts)
@@ -233,9 +242,7 @@ export const projects: Array<Project> = [
 		},
 		technologies: ["Go", "WebRTC", "Docker", "gRPC", "Kubernetes", "TLS"],
 		isFeatured: true,
-		// thumbnail: nexusThumbnail,
-		ogImageLink:
-			"https://opengraph.githubassets.com/511c03c1df2de44185b7190aba3d06ac59728c0488a230be9603b30a5f2a2988/justine-george/nexus-decentralized-messaging",
+		thumbnail: nexusThumbnail,
 	},
 	{
 		title: "VectorDB-LLM Query Engine",
@@ -248,8 +255,6 @@ export const projects: Array<Project> = [
 		technologies: ["Python", "LangChain", "Retrieval-Augmented Generation (RAG)", "Vector DBs"],
 		isFeatured: true,
 		thumbnail: ragMdChatThumbnail,
-		ogImageLink:
-			"https://opengraph.githubassets.com/b69f3d86723c9d0ad1308418c1fbf2a10b8c3668e67e6089c625dc799a8e458f/justine-george/ai-markdown-llm-retrieval",
 	},
 	{
 		title: "Tab Keeper - Chrome Extension",
@@ -266,8 +271,6 @@ export const projects: Array<Project> = [
 		metrics: {
 			users: extensionMetrics.tabKeeper.users,
 		},
-		ogImageLink:
-			"https://opengraph.githubassets.com/bc38a30fb87a8ce5e21ec69c9d91e1ca4c4eb1d137b407c125378acbdf7581b9/justine-george/tab-keeper-react-chrome-extension",
 	},
 	{
 		title: "Book Fellow - Social Media Web App",
@@ -280,8 +283,6 @@ export const projects: Array<Project> = [
 		technologies: ["Java", "Spring", "PostgreSQL", "Next.js", "AWS (EC2, S3, SNS, Lambda)"],
 		isFeatured: true,
 		thumbnail: bookfellowThumbnail,
-		ogImageLink:
-			"https://opengraph.githubassets.com/0249be65c0ca36f3201a33737ab34e7e404f5a1385233f244286dfdeedbc2b35/justine-george/book-fellow-backend-spring",
 	},
 	{
 		title: "Planet: Event Planner App",
@@ -293,8 +294,7 @@ export const projects: Array<Project> = [
 		},
 		technologies: ["Next.js", "React", "DynamoDB", "GraphQL", "Docker", "AWS (Amplify, SQS)"],
 		isFeatured: false,
-		ogImageLink:
-			"https://opengraph.githubassets.com/fd8e597738ce5a59568fc81dc797c9b706164c188619480ab606a49918ef68a6/justine-george/planet-nextjs",
+		thumbnail: planetThumbnail,
 	},
 	{
 		title: "Multi-threaded Simulation of a Tutoring Center with Priority Scheduling",
@@ -305,8 +305,7 @@ export const projects: Array<Project> = [
 			demo: "",
 		},
 		technologies: ["C", "POSIX Threads", "Mutex Locks", "Semaphores", "GDB"],
-		ogImageLink:
-			"https://opengraph.githubassets.com/5208d1fafaea3caa61f832339a5bc262f385d02bc13e83db9002f6fa4b2ec4b2/justine-george/Seeking-Tutor-Problem-POSIX-Threads",
+		thumbnail: seekingTutorThumbnail,
 	},
 	{
 		title: "Lottery Scheduler Implementation in xv6",
@@ -317,8 +316,7 @@ export const projects: Array<Project> = [
 			demo: "",
 		},
 		technologies: ["C", "Kernel Programming", "xv6", "GDB"],
-		ogImageLink:
-			"https://opengraph.githubassets.com/112a92019025d542745fed7621f59709130af54794829c32627879e87042982f/justine-george/Lottery-Scheduling-XV6",
+		thumbnail: lotterySchedulerThumbnail,
 	},
 	{
 		title: "8 Men Morris Game AI: MiniMax vs Alpha-Beta Pruning",
@@ -329,8 +327,7 @@ export const projects: Array<Project> = [
 			demo: "",
 		},
 		technologies: ["Python", "MiniMax", "Alpha-Beta Pruning", "Game Theory"],
-		ogImageLink:
-			"https://opengraph.githubassets.com/e7b6ea5bea45699c671d2c479732b0b8a857273c6c1f61c3c9f82e7d0bd4c0d3/justine-george/morris-game-variant-project",
+		thumbnail: morrisGameThumbnail,
 	},
 	{
 		title: "Customer Churn Prediction Using Machine Learning and Data Analysis",
@@ -341,8 +338,7 @@ export const projects: Array<Project> = [
 			demo: "",
 		},
 		technologies: ["Python", "Scikit-learn", "Pandas", "Matplotlib", "Seaborn", "Google Colab"],
-		ogImageLink:
-			"https://opengraph.githubassets.com/3b1467ee155cbaad73bcf4eb2964c5d90548e0676634b906641568296ccd123e/justine-george/telco-customer-churn-prediction",
+		thumbnail: churnPredictionThumbnail,
 	},
 	{
 		title: "Indian Judiciary ML Tool for NLP-Driven Case Analysis and Bilingual Translation",
@@ -353,8 +349,7 @@ export const projects: Array<Project> = [
 			demo: "",
 		},
 		technologies: ["Natural Language Processing", "Python", "Kivy", "NLTK", "Scikit-learn"],
-		ogImageLink:
-			"https://opengraph.githubassets.com/e9db2636ff7d70d6455d05475c6d75062e9f89f5288d98fa08ca9f8bb995b059/justine-george/Application-of-NLP-in-Indian-Judiciary",
+		thumbnail: judiciaryNlpThumbnail,
 	},
 	// {
 	// 	title: "File System Integrity Validator for xv6",
@@ -365,7 +360,6 @@ export const projects: Array<Project> = [
 	// 		demo: "",
 	// 	},
 	// 	technologies: ["C", "xv6", "GDB"],
-	//  ogImageLink: "",
 	// },
 	{
 		title: "EZ Cart",
@@ -376,8 +370,7 @@ export const projects: Array<Project> = [
 			demo: "",
 		},
 		technologies: ["Spring Boot", "React", "Material-UI", "Axios"],
-		ogImageLink:
-			"https://opengraph.githubassets.com/12890d28fc2a27d934d3f203fcc1942e8961e2645ec6276323804db29b277671/justine-george/EZCart-Web",
+		thumbnail: ezcartThumbnail,
 	},
 	{
 		title: "Vegetable Price Catalog Generator for Local Businesses",
@@ -388,7 +381,6 @@ export const projects: Array<Project> = [
 			demo: "",
 		},
 		technologies: ["React", "Emotion CSS", "i18next", "html-to-image", "Vite"],
-		ogImageLink:
-			"https://opengraph.githubassets.com/49b7803aa52154941ce4f2be391a73b99f4ab15db39e8e8c87a60069c9e95449/justine-george/store-catalogue-graphic-generator",
+		thumbnail: vegetableCatalogThumbnail,
 	},
 ];
