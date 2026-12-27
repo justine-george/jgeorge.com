@@ -233,6 +233,22 @@ export const experiences: Array<Experience> = [
 
 export const projects: Array<Project> = [
 	{
+		title: "Tab Keeper - Chrome Extension",
+		description:
+			"A Chrome extension for streamlined tab management and cross-device synchronization, enabling users to effortlessly manage and access their open tabs across multiple desktop devices.",
+		links: {
+			github: "https://github.com/justine-george/tab-keeper-react-chrome-extension",
+			storepage:
+				"https://chromewebstore.google.com/detail/tab-keeper-chrome-tab-man/gpibgniomobngodpnikhheifblbpbbah?ref=portfolio",
+		},
+		technologies: ["TypeScript", "React", "Redux", "Cloud Firestore", "Emotion CSS", "Vitest"],
+		isFeatured: true,
+		thumbnail: tabkeeperThumbnail,
+		metrics: {
+			users: extensionMetrics.tabKeeper.users,
+		},
+	},
+	{
 		title: "Nexus - Decentralized Messaging Service",
 		description:
 			"A decentralized messaging service that ensures secure, peer-to-peer communication with end-to-end encryption. Built using Go and WebRTC, Nexus offers a scalable infrastructure for seamless and private messaging.",
@@ -255,22 +271,6 @@ export const projects: Array<Project> = [
 		technologies: ["Python", "LangChain", "Retrieval-Augmented Generation (RAG)", "Vector DBs"],
 		isFeatured: true,
 		thumbnail: ragMdChatThumbnail,
-	},
-	{
-		title: "Tab Keeper - Chrome Extension",
-		description:
-			"A Chrome extension for streamlined tab management and cross-device synchronization, enabling users to effortlessly manage and access their open tabs across multiple desktop devices.",
-		links: {
-			github: "https://github.com/justine-george/tab-keeper-react-chrome-extension",
-			storepage:
-				"https://chromewebstore.google.com/detail/tab-keeper-chrome-tab-man/gpibgniomobngodpnikhheifblbpbbah?ref=portfolio",
-		},
-		technologies: ["TypeScript", "React", "Redux", "Cloud Firestore", "Emotion CSS", "Vitest"],
-		isFeatured: true,
-		thumbnail: tabkeeperThumbnail,
-		metrics: {
-			users: extensionMetrics.tabKeeper.users,
-		},
 	},
 	{
 		title: "Book Fellow - Social Media Web App",
