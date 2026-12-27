@@ -1,73 +1,97 @@
 ---
 import PageLayout from "@/layouts/Base";
-import PostPreview from "@/components/blog/PostPreview";
-import FeaturedProjects from "@/components/project/FeaturedProjects";
-// import FeaturedProjects from "../components/project/FeaturedProjectsCSR";
+import ProjectCard from "@/components/project/ProjectCard";
 import SocialList from "@/components/SocialList";
 import { getAllPosts, sortMDByDate } from "@/utils";
 import { Icon } from "astro-icon/components";
 import { projects } from "@/site-config";
-import AnimatedIntro from "../components/AnimatedIntro";
 
 const featuredProjects = projects.filter((project) => project.isFeatured && !project.isDisabled);
-
-const MAX_POSTS = 3;
-const allPosts = await getAllPosts();
-const allPostsByDate = sortMDByDate(allPosts).slice(0, MAX_POSTS);
+const [latestPost] = sortMDByDate(await getAllPosts());
 ---
 
-<PageLayout meta={{ title: "Home" }}>
-	<AnimatedIntro client:load />
-	<section aria-label="Social links" class="pt-8">
-		<SocialList />
-	</section>
-	<section aria-label="Projects list" class="mt-12 space-y-8">
-		<h2 id="featured-projects" class="title text-xl">Featured Projects</h2>
-		<FeaturedProjects projects={featuredProjects} />
-		<p>
-			<a
-				href="/projects"
-				aria-label="View all projects"
-				class="group sm:hover:text-accent"
-				data-astro-prefetch
-			>
-				<span>View All Projects</span>
-				<Icon
-					class="ms-0.5 inline-block h-4 w-4 -translate-y-[0.05rem] transition-transform group-hover:translate-x-1.5 sm:group-hover:text-accent"
-					name="ri:arrow-right-line"
-					aria-hidden="true"
-					focusable="false"
-				/>
-			</a>
-		</p>
-	</section>
+<PageLayout meta={{ title: "Home" }} contentWidth="wide">
+	<!-- Two columns from about 900px: who I am on the left, the work on the right. They stack on
+	     narrower screens, introduction first. -->
+	<div class="flex flex-wrap items-start gap-x-16 gap-y-12">
+		<section
+			aria-labelledby="intro-heading"
+			class="flex min-w-0 flex-[1_1_21.25rem] flex-col gap-4"
+			data-pagefind-body
+		>
+			<h1 id="intro-heading" class="title text-4xl">Justine George</h1>
+			<p class="text-lg leading-relaxed text-accent-2/90">
+				Backend engineer at SoFi, building entitlements and authorization systems.
+			</p>
+			<p>Previously at Oracle and Resi Media. Master's in Computer Science from UT Dallas.</p>
+			<div class="pt-2">
+				<SocialList />
+			</div>
+		</section>
 
-	<section aria-label="Blog post list" class="mt-12 space-y-8">
-		<h2 class="title text-xl">Most Recent Posts</h2>
-		<ul class="space-y-4 sm:space-y-6">
-			{
-				allPostsByDate.map((p) => (
-					<li class="group flex flex-col gap-2">
-						<PostPreview post={p} />
-					</li>
-				))
-			}
-		</ul>
-		<p>
-			<a
-				href="/posts"
-				aria-label="View all blog posts"
-				class="group sm:hover:text-accent"
-				data-astro-prefetch
+		<section aria-labelledby="featured-projects" class="min-w-0 flex-[999_1_30rem]">
+			<div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4">
+				<h2 id="featured-projects" class="title text-xl">Featured Projects</h2>
+				<a
+					href="/projects/"
+					class="group inline-flex min-h-[44px] items-center sm:hover:text-accent"
+					data-astro-prefetch
+				>
+					All projects
+					<Icon
+						class="ms-1 h-4 w-4 transition-transform group-hover:translate-x-1"
+						name="ri:arrow-right-line"
+						aria-hidden="true"
+						focusable="false"
+					/>
+				</a>
+			</div>
+			<ul class="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))]">
+				{
+					featuredProjects.map((project) => (
+						<li>
+							<ProjectCard project={project} headingLevel="h3" eager />
+						</li>
+					))
+				}
+			</ul>
+		</section>
+	</div>
+
+	{
+		latestPost && (
+			<section
+				aria-labelledby="latest-post"
+				class="mt-16 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-thumbnailBorderColor/40 pt-5"
 			>
-				<span>Read All Posts</span>
-				<Icon
-					class="ms-0.5 inline-block h-4 w-4 -translate-y-[0.05rem] transition-transform group-hover:translate-x-1.5 sm:group-hover:text-accent"
-					name="ri:arrow-right-line"
-					aria-hidden="true"
-					focusable="false"
-				/>
-			</a>
-		</p>
-	</section>
+				<h2
+					id="latest-post"
+					class="text-xs font-semibold uppercase tracking-widest text-textColor/75"
+				>
+					Latest post
+				</h2>
+				<a
+					href={`/posts/${latestPost.slug}/`}
+					class="inline-flex min-h-[44px] flex-[1_1_20rem] items-center font-semibold text-accent-2 sm:hover:text-accent"
+					data-astro-prefetch
+				>
+					{latestPost.data.draft && <span class="me-1 text-red-500">(Draft)</span>}
+					{latestPost.data.title}
+				</a>
+				<a
+					href="/posts/"
+					class="group inline-flex min-h-[44px] items-center sm:hover:text-accent"
+					data-astro-prefetch
+				>
+					All posts
+					<Icon
+						class="ms-1 h-4 w-4 transition-transform group-hover:translate-x-1"
+						name="ri:arrow-right-line"
+						aria-hidden="true"
+						focusable="false"
+					/>
+				</a>
+			</section>
+		)
+	}
 </PageLayout>

@@ -1,0 +1,66 @@
+---
+import type { Project } from "@/types";
+
+type Props = {
+	project: Project;
+	/** The card title's level in the page outline: h3 under a section heading, h2 directly under the page's h1. */
+	headingLevel: "h2" | "h3";
+	/** Load the thumbnail straight away. For cards that show without scrolling; the rest load lazily. */
+	eager?: boolean;
+};
+
+const { project, headingLevel: Heading, eager = false } = Astro.props;
+
+// Hick's law: a short, quiet list reads faster than a wall of pills. The full list stays on GitHub.
+const MAX_TECHNOLOGIES = 4;
+const technologies = project.technologies.slice(0, MAX_TECHNOLOGIES).join(" · ");
+const users = project.metrics?.users;
+---
+
+<!--
+	One card, one target (Fitts's law): the title link's ::after covers the whole card, so a tap
+	anywhere opens the project. The user count, when it links to a store page, sits above that layer.
+-->
+<article
+	class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-thumbnailBorderColor/50 bg-white/[0.03] transition-colors sm:hover:border-thumbnailBorderColor"
+>
+	<img
+		src={project.thumbnail}
+		alt=""
+		width="1200"
+		height="600"
+		loading={eager ? "eager" : "lazy"}
+		decoding="async"
+		class="block h-auto w-full border-b border-thumbnailBorderColor/50 transition-[filter] sm:brightness-95 sm:group-hover:brightness-100"
+	/>
+	<div class="flex flex-1 flex-col gap-1.5 p-4 sm:p-5">
+		<Heading class="line-clamp-2 text-base font-semibold leading-snug text-accent-2">
+			<a
+				href={project.links.github}
+				target="_blank"
+				rel="noopener noreferrer"
+				class="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent"
+				>{project.title}<span class="sr-only"> (opens in a new tab)</span></a
+			>
+		</Heading>
+		{
+			users !== undefined &&
+				(project.links.storepage ? (
+					<a
+						href={project.links.storepage}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="relative z-10 -my-2.5 inline-flex min-h-[44px] items-center self-start text-sm font-medium text-accent sm:hover:underline"
+					>
+						{users.toLocaleString("en-US")} weekly active users
+					</a>
+				) : (
+					<span class="text-sm font-medium text-accent">
+						{users.toLocaleString("en-US")} weekly active users
+					</span>
+				))
+		}
+		<p class="project-description line-clamp-3">{project.description}</p>
+		<p class="mt-auto pt-1 text-xs text-textColor/75">{technologies}</p>
+	</div>
+</article>

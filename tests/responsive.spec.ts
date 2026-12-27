@@ -32,8 +32,16 @@ for (const viewport of mobileViewports) {
 					return {
 						left: imageBounds.left,
 						right: imageBounds.right,
-						contentWidth: image.clientWidth,
-						contentHeight: image.clientHeight,
+						// Exact (fractional) content-box size: clientWidth/clientHeight round to whole
+						// pixels, which reads a 351.5x175.75 image as 351x176, a false distortion.
+						contentWidth: (() => {
+							const style = getComputedStyle(image);
+							return imageBounds.width - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+						})(),
+						contentHeight: (() => {
+							const style = getComputedStyle(image);
+							return imageBounds.height - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth);
+						})(),
 						naturalWidth: image.naturalWidth,
 						naturalHeight: image.naturalHeight,
 						containerLeft: containerBounds?.left ?? 0,

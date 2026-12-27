@@ -1,6 +1,6 @@
 ---
 import PageLayout from "@/layouts/Base";
-import ProjectPreview from "@/components/project/ProjectPreview";
+import ProjectCard from "@/components/project/ProjectCard";
 import { projects } from "@/site-config";
 
 const meta = {
@@ -10,16 +10,20 @@ const meta = {
 };
 
 const allProjects = projects.filter((project) => !project.isDisabled);
+// The first row shows without scrolling on a laptop; everything after it loads lazily.
+const EAGER_CARDS = 2;
 ---
 
-<PageLayout meta={meta}>
-	<h1 class="title mb-10">Projects</h1>
-	<section class="space-y-8" data-pagefind-body>
-		<ul class="list-inside list-disc space-y-8">
+<PageLayout meta={meta} contentWidth="wide">
+	<h1 class="title mb-3">Projects</h1>
+	<p class="mb-10 max-w-[45.5rem]">{meta.description}</p>
+	<!-- Two roomy columns on a laptop (each card at least 24rem), one on phones. -->
+	<section data-pagefind-body>
+		<ul class="grid gap-8 [grid-template-columns:repeat(auto-fill,minmax(min(100%,24rem),1fr))]">
 			{
-				allProjects.map((project) => (
-					<li class="group flex flex-col flex-wrap gap-2 [&_q]:basis-full">
-						<ProjectPreview project={project} as="h2" />
+				allProjects.map((project, index) => (
+					<li>
+						<ProjectCard project={project} headingLevel="h2" eager={index < EAGER_CARDS} />
 					</li>
 				))
 			}

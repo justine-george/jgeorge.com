@@ -1,0 +1,105 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// Each test pins one Laws-of-UX rule to the pages it applies to.
+
+const READING_COLUMN_PX = 728; // 45.5rem: today's text width, kept for every reading page
+
+// Fitts's law: every control on a phone is at least 44x44 CSS px. A card whose title link is
+// stretched over the whole card (::after, absolutely positioned) counts as the card's size.
+async function smallTargets(page: Page, selector: string) {
+	return page.locator(selector).evaluateAll((elements) =>
+		elements.flatMap((element) => {
+			const style = getComputedStyle(element);
+			let box = element.getBoundingClientRect();
+			if (style.visibility === "hidden" || box.width === 0 || box.height === 0) return [];
+
+			const after = getComputedStyle(element, "::after");
+			if (after.content !== "none" && after.position === "absolute") {
+				let holder = element.parentElement;
+				while (holder && getComputedStyle(holder).position === "static") holder = holder.parentElement;
+				if (holder) box = holder.getBoundingClientRect();
+			}
+			const label = (element.getAttribute("aria-label") ?? element.textContent ?? "").trim();
+			return box.width < 44 || box.height < 44
+				? [`${label.slice(0, 40)} (${Math.round(box.width)}x${Math.round(box.height)})`]
+				: [];
+		}),
+	);
+}
+
+for (const path of ["/", "/projects/"] as const) {
+	test(`Fitts: ${path} has no tap target under 44px on a phone`, async ({ page }) => {
+		await page.setViewportSize({ width: 393, height: 852 });
+		await page.goto(path);
+
+		expect(await smallTargets(page, "main a, main button, footer a")).toEqual([]);
+	});
+}
+
+// Jakob's law: the navigation sits in the same place on every page, and page content starts
+// on the same left edge as the header, so moving between pages never shifts what you scan.
+test("Jakob: header and content keep one left edge across pages", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	const edges: Record<string, { header: number; main: number }> = {};
+	for (const path of ["/", "/projects/", "/experience/", "/posts/", "/about/"]) {
+		await page.goto(path);
+		edges[path] = await page.evaluate(() => ({
+			header: Math.round(document.querySelector("#main-header")!.getBoundingClientRect().left),
+			main: Math.round(document.querySelector("main")!.getBoundingClientRect().left),
+		}));
+	}
+
+	const homeHeader = edges["/"]!.header;
+	for (const [path, edge] of Object.entries(edges)) {
+		expect(edge.header, `${path} header left edge`).toBe(homeHeader);
+		expect(edge.main, `${path} content left edge`).toBe(homeHeader);
+	}
+});
+
+// Reading pages keep a comfortable line length even though the frame is wide.
+for (const path of ["/experience/", "/posts/", "/about/"] as const) {
+	test(`${path} keeps text to the reading column on a wide screen`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(path);
+
+		const width = await page.locator("main").evaluate((main) => main.getBoundingClientRect().width);
+		expect(width).toBeLessThanOrEqual(READING_COLUMN_PX);
+	});
+}
+
+// The wide homepage puts the proof of work beside the introduction: on a laptop screen the
+// first featured project is visible without scrolling.
+test("homepage shows the first featured project above the fold on a laptop", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/");
+
+	const top = await page.locator("main article").first().evaluate((card) => card.getBoundingClientRect().top);
+	expect(top).toBeLessThan(900);
+});
+
+// Doherty threshold: the introduction is in the page itself, not drawn by JavaScript behind a
+// loading skeleton, so it shows at once and is there for search engines and no-JS readers.
+test.describe("without JavaScript", () => {
+	test.use({ javaScriptEnabled: false });
+
+	test("the homepage introduction is in the HTML", async ({ page }) => {
+		await page.goto("/");
+
+		await expect(page.locator("main h1")).toHaveText("Justine George");
+		await expect(page.locator("main .animate-pulse")).toHaveCount(0);
+	});
+});
+
+// Images declare their size so the layout doesn't jump while they load.
+for (const path of ["/", "/projects/"] as const) {
+	test(`${path} reserves space for every image before it loads`, async ({ page }) => {
+		await page.goto(path);
+
+		const missing = await page
+			.locator("main img")
+			.evaluateAll((images) =>
+				images.filter((image) => !image.getAttribute("width") || !image.getAttribute("height")).map((image) => image.getAttribute("src")),
+			);
+		expect(missing).toEqual([]);
+	});
+}

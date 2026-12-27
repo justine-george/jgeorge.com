@@ -15,6 +15,19 @@ for (const path of ["/", "/projects/"] as const) {
 		);
 
 		await page.goto(path, { waitUntil: "load" });
+		// Below-the-fold thumbnails load lazily; bring each into view the way a reader would.
+		for (const image of await page.locator("main img").all()) {
+			await image.scrollIntoViewIfNeeded();
+			// Settles on load or on error, so a broken image is reported below rather than hanging here.
+			await image.evaluate(
+				(element: HTMLImageElement) =>
+					new Promise<void>((settle) => {
+						if (element.complete) return settle();
+						element.addEventListener("load", () => settle(), { once: true });
+						element.addEventListener("error", () => settle(), { once: true });
+					}),
+			);
+		}
 
 		const images = await page.locator("main img").evaluateAll((elements) =>
 			(elements as HTMLImageElement[]).map((image) => ({

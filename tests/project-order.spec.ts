@@ -6,6 +6,6 @@ for (const path of ["/", "/projects/"] as const) {
 	test(`${path} lists Tab Keeper first`, async ({ page }) => {
 		await page.goto(path);
 
-		await expect(page.locator("main img").first()).toHaveAttribute("alt", /^Tab Keeper\b/);
+		await expect(page.locator("main article").first().locator("h2, h3")).toContainText(/^\s*Tab Keeper\b/);
 	});
 }
