@@ -36,6 +36,53 @@ for (const path of ["/", "/projects/"] as const) {
 	});
 }
 
+// One card, one target: a click anywhere on a project card (image, title, description,
+// technologies) lands on the card's link. Checked by asking the browser what is under the pointer.
+for (const path of ["/", "/projects/"] as const) {
+	for (const width of [393, 1440]) {
+		test(`${path} project cards are clickable everywhere at ${width}px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto(path);
+			// Overlays that aren't part of the card: Astro's dev toolbar (dev server only) and the
+			// cookie banner (gone once answered).
+			await page.addStyleTag({ content: "astro-dev-toolbar, #cookie-banner { display: none !important; }" });
+
+			const misses = await page.locator("main article").evaluateAll((cards) =>
+				cards.flatMap((card) => {
+					const href = card.querySelector<HTMLAnchorElement>(":is(h2, h3) a")!.href;
+					return [...card.querySelectorAll<HTMLElement>("img, :is(h2, h3), p")].flatMap((part) => {
+						// "instant": the site scrolls smoothly, which would leave the box below stale.
+						part.scrollIntoView({ block: "center", behavior: "instant" });
+						const box = part.getBoundingClientRect();
+						const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+						const link = hit?.closest("a");
+						return link?.href === href ? [] : [`${href.split("/").pop()} ${part.tagName.toLowerCase()} → ${hit?.tagName.toLowerCase()}`];
+					});
+				}),
+			);
+			expect(misses).toEqual([]);
+
+			// A card's own second link (Tab Keeper's user count → its store page) stays on top of the
+			// card-wide link, so it still opens the store page.
+			const buried = await page.locator("main article").evaluateAll((cards) =>
+				cards.flatMap((card) => {
+					const title = card.querySelector<HTMLAnchorElement>(":is(h2, h3) a")!;
+					return [...card.querySelectorAll<HTMLAnchorElement>("a")]
+						.filter((link) => link !== title)
+						.flatMap((link) => {
+							link.scrollIntoView({ block: "center", behavior: "instant" });
+							const box = link.getBoundingClientRect();
+							const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+							return hit?.closest("a") === link ? [] : [link.href];
+						});
+				}),
+			);
+			expect(buried).toEqual([]);
+			expect(misses).toEqual([]);
+		});
+	}
+}
+
 // Jakob's law: the navigation sits in the same place on every page, and page content starts
 // on the same left edge as the header, so moving between pages never shifts what you scan.
 test("Jakob: header and content keep one left edge across pages", async ({ page }) => {

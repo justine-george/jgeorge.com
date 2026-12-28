@@ -19,7 +19,9 @@ const users = project.metrics?.users;
 
 <!--
 	One card, one target (Fitts's law): the title link's ::after covers the whole card, so a tap
-	anywhere opens the project. The user count, when it links to a store page, sits above that layer.
+	anywhere opens the project. It needs z-10: the description and image carry CSS filters, and a
+	filtered element paints as its own layer above an unlayered overlay, swallowing the click.
+	The user count, when it links to a store page, sits above the overlay at z-20.
 -->
 <article
 	class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-thumbnailBorderColor/50 bg-white/[0.03] transition-colors sm:hover:border-thumbnailBorderColor"
@@ -39,7 +41,7 @@ const users = project.metrics?.users;
 				href={project.links.github}
 				target="_blank"
 				rel="noopener noreferrer"
-				class="after:absolute after:inset-0 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent"
+				class="after:absolute after:inset-0 after:z-10 after:rounded-xl after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent"
 				>{project.title}<span class="sr-only"> (opens in a new tab)</span></a
 			>
 		</Heading>
@@ -50,7 +52,7 @@ const users = project.metrics?.users;
 						href={project.links.storepage}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="relative z-10 -my-2.5 inline-flex min-h-[44px] items-center self-start text-sm font-medium text-accent sm:hover:underline"
+						class="relative z-20 -my-2.5 inline-flex min-h-[44px] items-center self-start text-sm font-medium text-accent sm:hover:underline"
 					>
 						{users.toLocaleString("en-US")} weekly active users
 					</a>
