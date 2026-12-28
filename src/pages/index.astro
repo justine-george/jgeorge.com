@@ -50,7 +50,7 @@ const [latestPost] = sortMDByDate(await getAllPosts());
 				{
 					featuredProjects.map((project) => (
 						<li>
-							<ProjectCard project={project} headingLevel="h3" eager />
+							<ProjectCard project={project} headingLevel="h3" eager descriptionLength="three-lines" />
 						</li>
 					))
 				}

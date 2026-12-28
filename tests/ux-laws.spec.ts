@@ -191,6 +191,40 @@ test.describe("without JavaScript", () => {
 	});
 });
 
+// The Projects page is where the details live, so every description shows in full there. The
+// homepage cards are a teaser and keep a three-line cut, so the featured row stays even.
+async function cutDescriptions(page: Page) {
+	return page
+		.locator("main article p.project-description")
+		.evaluateAll((descriptions) =>
+			descriptions
+				.filter((description) => description.scrollHeight > description.clientHeight + 1)
+				.map((description) => description.textContent!.slice(0, 40)),
+		);
+}
+
+for (const width of [393, 1440]) {
+	test(`/projects/ shows every project description in full at ${width}px`, async ({ page }) => {
+		await page.setViewportSize({ width, height: 900 });
+		await page.goto("/projects/");
+
+		await expect(page.locator("main article p.project-description").first()).toBeVisible();
+		expect(await cutDescriptions(page)).toEqual([]);
+	});
+}
+
+test("homepage cards cut long descriptions at three lines", async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await page.goto("/");
+
+	// Nexus's description runs past three lines at this width; the cut is what keeps the row even.
+	expect((await cutDescriptions(page)).length).toBeGreaterThan(0);
+	const lineClamps = await page
+		.locator("main article p.project-description")
+		.evaluateAll((descriptions) => descriptions.map((description) => getComputedStyle(description).webkitLineClamp));
+	expect(new Set(lineClamps)).toEqual(new Set(["3"]));
+});
+
 // Images declare their size so the layout doesn't jump while they load.
 for (const path of ["/", "/projects/"] as const) {
 	test(`${path} reserves space for every image before it loads`, async ({ page }) => {

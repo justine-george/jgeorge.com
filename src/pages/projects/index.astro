@@ -23,7 +23,12 @@ const EAGER_CARDS = 2;
 			{
 				allProjects.map((project, index) => (
 					<li>
-						<ProjectCard project={project} headingLevel="h2" eager={index < EAGER_CARDS} />
+						<ProjectCard
+							project={project}
+							headingLevel="h2"
+							eager={index < EAGER_CARDS}
+							descriptionLength="full"
+						/>
 					</li>
 				))
 			}

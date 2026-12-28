@@ -7,9 +7,15 @@ type Props = {
 	headingLevel: "h2" | "h3";
 	/** Load the thumbnail straight away. For cards that show without scrolling; the rest load lazily. */
 	eager?: boolean;
+	/**
+	 * How much of the description the card shows. "three-lines" cuts it with an ellipsis so a row
+	 * of teaser cards stays even (homepage); "full" shows all of it (the Projects page, where the
+	 * details live).
+	 */
+	descriptionLength: "full" | "three-lines";
 };
 
-const { project, headingLevel: Heading, eager = false } = Astro.props;
+const { project, headingLevel: Heading, eager = false, descriptionLength } = Astro.props;
 
 // Hick's law: a short, quiet list reads faster than a wall of pills. The full list stays on GitHub.
 const MAX_TECHNOLOGIES = 4;
@@ -62,7 +68,9 @@ const users = project.metrics?.users;
 					</span>
 				))
 		}
-		<p class="project-description line-clamp-3">{project.description}</p>
+		<p class:list={["project-description", descriptionLength === "three-lines" && "line-clamp-3"]}>
+			{project.description}
+		</p>
 		<p class="mt-auto pt-1 text-xs text-textColor/75">{technologies}</p>
 	</div>
 </article>
