@@ -3,6 +3,7 @@ import type { Page, GetStaticPaths } from "astro";
 import type { CollectionEntry } from "astro:content";
 import PageLayout from "@/layouts/Base";
 import PostPreview from "@/components/blog/PostPreview";
+import FormattedDate from "@/components/FormattedDate";
 import Pagination from "@/components/Paginator";
 import { getAllPosts, getUniqueTags, sortMDByDate } from "@/utils";
 
@@ -41,15 +42,23 @@ const paginationProps = {
 };
 ---
 
-<PageLayout meta={meta}>
+<PageLayout meta={meta} contentWidth="wide">
 	<h1 class="title mb-10">Blog Posts</h1>
 	<div class="grid gap-y-16 sm:grid-cols-1 sm:gap-x-8">
 		<section class="space-y-8" aria-label="Blog post list">
+			<!-- Each post: title and summary on the left at reading width, its date at the frame's right
+			     edge. On phones the date sits above the title. -->
 			<ul class="space-y-8 text-start">
 				{
 					page.data.map((p) => (
-						<li class="group flex flex-col flex-wrap gap-2 sm:flex-row [&_q]:basis-full">
-							<PostPreview post={p} as="h2" withDesc />
+						<li class="group flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-12">
+							<div class="flex min-w-0 max-w-[45.5rem] flex-col gap-2">
+								<PostPreview post={p} as="h2" withDesc />
+							</div>
+							<FormattedDate
+								date={p.data.updatedDate ?? p.data.publishDate}
+								class="order-first shrink-0 text-sm text-textColor/75 sm:order-none"
+							/>
 						</li>
 					))
 				}

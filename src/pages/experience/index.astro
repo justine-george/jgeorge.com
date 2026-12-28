@@ -13,13 +13,13 @@ const meta = {
 const allExperiences = experiences.filter((experience) => !experience.isDisabled);
 ---
 
-<PageLayout meta={meta}>
+<PageLayout meta={meta} contentWidth="wide">
 	<h1 class="title mb-10">Experience</h1>
 	<section class="space-y-8" data-pagefind-body>
 		<ul class="list-inside list-disc space-y-8">
 			{
 				allExperiences.map((experience) => (
-					<li class="group flex list-none flex-col items-start justify-between gap-y-2 sm:flex-row sm:gap-x-4">
+					<li class="group flex list-none flex-col items-start gap-y-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-12">
 						<ExperiencePreview experience={experience} />
 					</li>
 				))

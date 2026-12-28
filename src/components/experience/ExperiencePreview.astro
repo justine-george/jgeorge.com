@@ -14,16 +14,12 @@ function getFormattedDate(date: Date | null) {
 }
 ---
 
-<a class="mb-2 sm:mb-0" target="_blank" rel="noopener noreferrer" href={experience.links.company}>
-	<span class="flex w-44 translate-y-[0.4rem] text-xs brightness-75 transition-all"
-		>{getFormattedDate(experience.startDate)} — {getFormattedDate(experience.endDate)}</span
-	>
-	<!-- <span
-		class="flex w-44 translate-y-[0.2rem] text-xs transition-all sm:brightness-90 sm:group-hover:brightness-100"
-		>{getFormattedDate(experience.startDate)} — {getFormattedDate(experience.endDate)}</span
-	> -->
-</a>
-<div class="flex flex-col items-start">
+<!-- Plain text, not a link: the title below already opens the company page. On phones the dates
+     sit above the title; from sm up the list row puts them at the frame's right edge. -->
+<p class="job-dates shrink-0 text-xs tracking-wide text-textColor/75 sm:order-2">
+	{getFormattedDate(experience.startDate)} — {getFormattedDate(experience.endDate)}
+</p>
+<div class="flex min-w-0 max-w-[45.5rem] flex-col items-start">
 	<a
 		target="_blank"
 		rel="noopener noreferrer"

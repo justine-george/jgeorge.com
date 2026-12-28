@@ -56,14 +56,52 @@ test("Jakob: header and content keep one left edge across pages", async ({ page 
 	}
 });
 
-// Reading pages keep a comfortable line length even though the frame is wide.
-for (const path of ["/experience/", "/posts/", "/about/"] as const) {
-	test(`${path} keeps text to the reading column on a wide screen`, async ({ page }) => {
+// Reading pages keep a comfortable line length even though the frame is wide: no paragraph runs
+// wider than the reading column.
+for (const path of ["/experience/", "/posts/", "/about/", "/posts/how-anonymous-login-works-on-tabkeeper/"] as const) {
+	test(`${path} keeps paragraphs to the reading column on a wide screen`, async ({ page }) => {
 		await page.setViewportSize({ width: 1440, height: 900 });
 		await page.goto(path);
 
-		const width = await page.locator("main").evaluate((main) => main.getBoundingClientRect().width);
-		expect(width).toBeLessThanOrEqual(READING_COLUMN_PX);
+		const widths = await page
+			.locator("main p, main q")
+			.evaluateAll((blocks) => blocks.map((block) => Math.round(block.getBoundingClientRect().width)));
+		expect(widths.length).toBeGreaterThan(0);
+		expect(Math.max(...widths)).toBeLessThanOrEqual(READING_COLUMN_PX);
+	});
+}
+
+// Reading pages fill the wide frame the same way: the main text on the left, supporting
+// information ending at the header's right edge.
+const supportingColumns = [
+	{ path: "/about/", what: "technical skills", selector: "main #technical-skills" },
+	{ path: "/posts/", what: "the first post's date", selector: "main li time" },
+	{ path: "/experience/", what: "the first job's dates", selector: "main li .job-dates" },
+] as const;
+
+for (const { path, what, selector } of supportingColumns) {
+	test(`${path} puts ${what} at the frame's right edge`, async ({ page }) => {
+		await page.setViewportSize({ width: 1440, height: 900 });
+		await page.goto(path);
+
+		const headerRight = await page
+			.locator("#main-header")
+			.evaluate((header) => Math.round(header.getBoundingClientRect().right));
+		const right = await page
+			.locator(selector)
+			.first()
+			.evaluate((element) => Math.round(element.getBoundingClientRect().right));
+		expect(Math.abs(right - headerRight), `${what} ends ${headerRight - right}px short`).toBeLessThanOrEqual(1);
+	});
+
+	test(`${path} stacks without sideways scrolling on a phone`, async ({ page }) => {
+		await page.setViewportSize({ width: 393, height: 852 });
+		await page.goto(path);
+
+		const overflow = await page.evaluate(
+			() => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+		);
+		expect(overflow).toBe(0);
 	});
 }
 
