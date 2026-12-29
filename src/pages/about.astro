@@ -48,57 +48,53 @@ const technicalSkills: Array<{
 ];
 ---
 
-<PageLayout meta={meta}>
+<PageLayout meta={meta} contentWidth="wide">
 	<h1 class="title mb-7">About</h1>
-	<section class="space-y-6">
-		<p>
-			Welcome to my space! As a software engineer with three years of
-			<!-- <a
-				target="_blank"
-				rel="noopener noreferrer"
-				class="cactus-link-mobile inline-block sm:cactus-link"
-				href={resumeLink}>work experience</a
-			> -->
+	<!-- The story on the left at reading width; the skills reference on the right, ending at the
+	     frame's edge. They stack on narrower screens, story first. -->
+	<div class="flex flex-wrap items-start justify-between gap-x-16 gap-y-10">
+		<div class="min-w-0 max-w-[45.5rem] flex-[999_1_28rem] space-y-6">
+			<p>
+				Welcome to my space! As a software engineer with three years of work experience, I returned to
+				school to pursue an M.S. in Computer Science with a concentration on systems at the University
+				of Texas at Dallas (May '24). I am passionate about building scalable and reliable backend
+				systems and have a keen interest in distributed systems and cloud computing.
+			</p>
+			<!-- <p>
+				I am driven by the right amount of challenge and have a continuous appetite for growth.
+				Currently, I am seeking a Software Engineer position, where I can contribute to businesses
+				aiming to scale from 0 to 1. Additionally, I am adept at adding value to existing products by
+				adopting a customer-centric approach, one of my most significant strengths.
+			</p> -->
+			<p>
+				Please feel free to drop me a message if you want to chat about the latest in tech, brainstorm
+				opportunities, or simply share some cool pet pics. Let's connect!
+			</p>
+			<SocialList />
+		</div>
 
-			 work experience, I returned to school to pursue an M.S. in Computer Science with a concentration
-			on systems at the University of Texas at Dallas (May '24). I am passionate about building scalable
-			and reliable backend systems and have a keen interest in distributed systems and cloud computing.
-		</p>
-		<!-- <p>
-			I am driven by the right amount of challenge and have a continuous appetite for growth.
-			Currently, I am seeking a Software Engineer position, where I can contribute to businesses
-			aiming to scale from 0 to 1. Additionally, I am adept at adding value to existing products by
-			adopting a customer-centric approach, one of my most significant strengths.
-		</p> -->
-	</section>
-	<section class="mt-10 space-y-6" data-pagefind-body>
-		<div>
-			<p class="title mb-4 text-xl">Technical Skills:</p>
-			<ul class="list-inside list-disc space-y-2">
+		<section
+			id="technical-skills"
+			aria-labelledby="technical-skills-heading"
+			class="min-w-0 flex-[1_1_18rem]"
+			data-pagefind-body
+		>
+			<h2 id="technical-skills-heading" class="title mb-4 text-xl">Technical Skills</h2>
+			<dl class="space-y-4">
 				{
 					technicalSkills.map((section) => (
-						<li class="list-none md:flex md:flex-row md:items-center">
-							<Icon
-								class="me-2 inline-block h-4 w-4"
-								name={section.icon}
-								aria-hidden="true"
-								focusable="false"
-							/>
-							{section.name} - {section.skills.join(", ")}
-						</li>
+						<div>
+							<dt class="flex items-center gap-2 font-semibold text-accent-2">
+								<Icon class="h-4 w-4" name={section.icon} aria-hidden="true" focusable="false" />
+								{section.name}
+							</dt>
+							<dd class="mt-1 text-sm leading-relaxed">{section.skills.join(", ")}</dd>
+						</div>
 					))
 				}
-			</ul>
-		</div>
-	</section>
-
-	<section class="mt-10 space-y-6">
-		<p>
-			Please feel free to drop me a message if you want to chat about the latest in tech, brainstorm
-			opportunities, or simply share some cool pet pics. Let's connect!
-		</p>
-		<SocialList />
-	</section>
+			</dl>
+		</section>
+	</div>
 
 	<!-- <div class="flex justify-center">
 			<Image

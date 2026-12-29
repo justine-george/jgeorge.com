@@ -11,10 +11,17 @@ import { siteConfig } from "@/site-config";
 
 interface Props {
 	meta: SiteMeta;
+	/**
+	 * How much of the page frame the content uses. "reading" (the default) keeps it to a
+	 * 45.5rem column for comfortable line length; "wide" uses the whole frame, for grids.
+	 * Both start at the header's left edge, so navigation and content line up on every page.
+	 */
+	contentWidth?: "reading" | "wide";
 }
 
 const {
 	meta: { title, description = siteConfig.description, ogImage, articleDate },
+	contentWidth = "reading",
 } = Astro.props;
 ---
 
@@ -27,7 +34,7 @@ const {
 		<!-- <ThemeProvider /> -->
 		<SkipLink />
 		<Header />
-		<main id="main">
+		<main id="main" class={contentWidth === "wide" ? "w-full" : "w-full max-w-[45.5rem]"}>
 			<slot />
 		</main>
 		<Footer />
